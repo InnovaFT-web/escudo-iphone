@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Escudo iPhone — Protección Anti-Malware y Revisión Semanal iOS</title>
+  <meta name="description" content="Suite familiar de ciberseguridad para iPhone: perfil DNS cifrado anti-malware 24/7, auditoría semanal anti-spyware de 12 puntos, escáner anti-phishing y protocolo de emergencia." />
+  <meta name="theme-color" content="#0f5bd8" />
+
+  <!-- Apple iOS Native Web App Capabilities -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Escudo iPhone" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <!-- Open Graph / WhatsApp Rich Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🛡️ Escudo iPhone — Seguridad y Revisión Semanal" />
+  <meta property="og:description" content="Activa el Escudo DNS Anti-Malware 24/7 e instala la auditoría semanal contra spyware, enlaces falsos y robo de identidad en tu iPhone." />
+  <meta property="og:image" content="https://innovaft-web.github.io/escudo-iphone/icons/icon-512.png" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <img src="./icons/icon-192.png" alt="Escudo iPhone" class="brand-icon" />
+        <div>
+          <span class="brand-name">Escudo iPhone</span>
+          <span class="brand-tag">Blindaje Familiar iOS · 100% Privado</span>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Principal">
+        <button type="button" class="btn btn-sm btn-primary" id="deskNavHome" data-nav="home">Blindaje 24/7</button>
+        <button type="button" class="btn btn-sm" id="deskNavAudit" data-nav="audit">Revisión Semanal</button>
+        <button type="button" class="btn btn-sm" id="deskNavLab" data-nav="lab">Laboratorio</button>
+        <button type="button" class="btn btn-sm" id="deskNavSos" data-nav="sos">SOS Emergencia</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-sm" id="themeToggleBtn" aria-label="Cambiar tema">
+          <span id="themeBtnLabel">Oscuro</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-primary" id="shareTopBtn">
+          Compartir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="shell">
+
+    <!-- Smart Safari / Home Screen Context Banner -->
+    <div id="browserNoticeBanner" class="context-banner hidden"></div>
+
+    <!-- Active Red Flag Warning Banner -->
+    <div id="globalAlertBanner" class="context-banner danger hidden">
+      <div style="font-size:0.88rem;">
+        <strong style="color:var(--danger);">Anomalía marcada en tu auditoría:</strong> Tienes controles marcados como sospechosos. Revisa los pasos de contención antes de cambiar claves al azar.
+      </div>
+      <button type="button" class="btn btn-sm btn-danger-on" id="goToSosBtn">Ver Protocolo SOS</button>
+    </div>
+
+    <!-- ================================================================
+         VIEW 1: BLINDAJE 24/7 & INSTALACIÓN FAMILIAR
+         ================================================================ -->
+    <section id="view-home">
+      <div class="hero-panel">
+        <div class="hero-headline">
+          <div class="owner-switcher" role="group" aria-label="Dispositivo local">
+            <button type="button" class="owner-btn active" id="ownerBtnTuyo">Mi iPhone</button>
+            <button type="button" class="owner-btn" id="ownerBtnEsposa">iPhone de mi Esposa</button>
+          </div>
+          <h1>Protección activa contra malware, spyware y robo de identidad</h1>
+          <p>
+            Todo se ejecuta localmente en tu propio iPhone sin cuentas ni servidores intermedios. Instala el escudo de red permanente y completa tu auditoría semanal en 5 minutos.
+          </p>
+          <div class="btn-row" style="margin-top:16px;">
+            <button type="button" class="btn btn-primary" id="startWeeklyNowBtn">
+              Iniciar Revisión Semanal (12 puntos)
+            </button>
+            <button type="button" class="btn" id="shareSpouseCardBtn">
+              Enviar a mi Esposa (WhatsApp / AirDrop)
+            </button>
+          </div>
+        </div>
+
+        <div class="score-box" aria-live="polite">
+          <svg class="ring-svg" viewBox="0 0 68 68" aria-hidden="true">
+            <circle class="ring-track" cx="34" cy="34" r="28"></circle>
+            <circle id="scoreRingFill" class="ring-fill" cx="34" cy="34" r="28" stroke-dasharray="175.9" stroke-dashoffset="175.9"></circle>
+          </svg>
+          <div class="score-meta">
+            <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-muted);">
+              Índice de Blindaje
+            </div>
+            <div id="scoreNumeric" class="score-number">0/100</div>
+            <div id="scoreCaption" class="score-caption">Calculando estado...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-Tap Installable Profiles Grid -->
+      <div class="section-head">
+        <h2>Instalación en tu iPhone y el de tu esposa</h2>
+      </div>
+      <p class="section-sub">
+        Tres componentes oficiales de iOS que protegen tu tráfico las 24 horas y dejan programada tu rutina semanal.
+      </p>
+
+      <div class="grid-2">
+        <!-- Card A: Apple Encrypted DNS Profile -->
+        <article class="surface">
+          <span id="dnsBadgeText" class="tag tag-safe" style="margin-bottom:8px;">Recomendado · Fundación Suiza</span>
+          <h3>1. Escudo DNS Cifrado Anti-Malware 24/7</h3>
+          <p id="dnsSummaryText" style="margin-bottom:12px;">
+            Bloquea automáticamente dominios de malware, spyware, ransomware y enlaces falsos de bancos en Safari, WhatsApp y todas tus apps.
+          </p>
+
+          <label class="field-label" for="dnsProfileSelect">Motor de filtrado DNS (Wi-Fi + Datos Móviles):</label>
+          <select id="dnsProfileSelect" class="select">
+            <option value="quad9">Quad9 (9.9.9.9) — Anti-Malware y Phishing · Sin registro IP</option>
+            <option value="cloudflare">Cloudflare Security (1.1.1.2) — Anti-Malware Ultrarrápido</option>
+            <option value="cloudflare_family">Cloudflare Familiar (1.1.1.3) — Anti-Malware + Filtro Adultos</option>
+          </select>
+
+          <div class="btn-row">
+            <a id="directInstallProfileLink" href="./profiles/Escudo-DNS-Quad9-AntiMalware.mobileconfig" class="btn btn-primary">
+              Instalar Perfil en iPhone (.mobileconfig)
+            </a>
+            <button type="button" class="btn btn-sm" id="inspectXmlBtn">
+              Auditar XML
+            </button>
+          </div>
+          <p style="margin-top:10px;font-size:0.79rem;color:var(--ink-muted);">
+            En Safari toca <strong>Permitir</strong> → luego abre <code>Ajustes &gt; Perfil descargado &gt; Instalar</code>.
+          </p>
+        </article>
+
+        <!-- Card B: Home Screen App + Weekly Calendar -->
+        <article class="surface">
+          <span class="tag tag-brand" style="margin-bottom:8px;">Automatización Semanal</span>
+          <h3>2. Fijar como App + Alarma en Calendario</h3>
+          <p style="margin-bottom:12px;">
+            Guarda Escudo iPhone como ícono nativo en tu Pantalla de Inicio (funciona sin internet) y programa tu recordatorio recurrente.
+          </p>
+
+          <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:8px;">
+            <div>
+              <label class="field-label" for="icsDaySelect">Día de revisión:</label>
+              <select id="icsDaySelect" class="select">
+                <option value="SU">Domingos</option>
+                <option value="SA">Sábados</option>
+                <option value="MO">Lunes</option>
+                <option value="FR">Viernes</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="icsTimeInput">Hora:</label>
+              <input id="icsTimeInput" type="time" value="10:00" class="input" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="downloadIcsBtn">
+              Añadir Alerta Semanal (.ics)
+            </button>
+            <button type="button" class="btn" id="openPwaGuideBtn">
+              Fijar Ícono en Inicio
+            </button>
+          </div>
+          <p style="margin-top:10px;font-size:0.79rem;color:var(--ink-muted);">
+            Al tocar el archivo <code>.ics</code> en Safari, el Calendario de iOS añadirá la cita semanal con 1 toque.
+          </p>
+        </article>
+      </div>
+
+      <!-- Permanent Hardening Checklist (Configure Once) -->
+      <div class="section-head">
+        <h2>6 Escudos Permanentes de iOS (Se activan una sola vez)</h2>
+      </div>
+      <p class="section-sub">
+        Activa estos 6 interruptores en tu iPhone y en el de tu esposa para neutralizar el robo físico en la calle, el clonado de SIM y el secuestro de cuentas.
+      </p>
+
+      <div class="surface" id="hardeningList"></div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 2: AUDITORÍA SEMANAL DE 12 PUNTOS
+         ================================================================ -->
+    <section id="view-audit" class="hidden">
+      <div class="surface" style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0 0 4px;font-size:1.2rem;">Auditoría Semanal Anti-Malware y Privacidad</h2>
+            <p id="auditProgressMeta" style="font-size:0.86rem;color:var(--ink-secondary);margin:0;">0 de 12 verificados</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="guidedModeBtn">Modo guiado paso a paso</button>
+            <button type="button" class="btn btn-sm btn-primary" id="finishAuditBtn">Guardar semana</button>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="filter-strip" role="tablist" aria-label="Filtrar controles">
+            <button type="button" class="chip-btn active" data-filter="all">Todos (12)</button>
+            <button type="button" class="chip-btn" data-filter="crit">Críticos (5)</button>
+            <button type="button" class="chip-btn" data-filter="pending">Pendientes</button>
+            <button type="button" class="chip-btn" data-filter="alert">Con Alerta</button>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-sm" id="shareAuditReportBtn">Compartir reporte</button>
+            <button type="button" class="btn btn-sm" id="resetAuditMarksBtn">Reiniciar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="auditCardsContainer" class="stack"></div>
+
+      <div class="section-head">
+        <h2>Registro Histórico en este iPhone</h2>
+      </div>
+      <div class="surface">
+        <div id="auditHistoryBox" class="kv-list" style="margin-top:0;"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 3: LABORATORIO ACTIVO ANTI-HACKERS
+         ================================================================ -->
+    <section id="view-lab" class="hidden">
+      <div class="section-head" style="margin-top:4px;">
+        <h2>Laboratorio Activo Anti-Hackers</h2>
+      </div>
+      <p class="section-sub">
+        Herramientas forenses en tiempo real para verificar enlaces sospechosos de WhatsApp/SMS, comprobar filtraciones de contraseñas sin exponerlas y auditar tu red.
+      </p>
+
+      <div class="stack">
+        <!-- Tool 1: Suspicious Link & SMS Analyzer -->
+        <article class="surface">
+          <span class="tag tag-brand" style="margin-bottom:8px;">Escáner Heurístico + DNS 1.1.1.2 en Vivo</span>
+          <h3>1. Analizador de Enlaces y Mensajes Sospechosos (WhatsApp / SMS)</h3>
+          <p style="margin-bottom:12px;">
+            ¿Tú o tu esposa recibieron un SMS de un supuesto banco, paquete retenido, multa o premio? Pega aquí el mensaje completo o el enlace <strong>sin abrirlo</strong>.
+          </p>
+
+          <form id="urlScanForm">
+            <label class="field-label" for="urlScanInput">Mensaje o enlace sospechoso:</label>
+            <textarea
+              id="urlScanInput"
+              rows="3"
+              class="textarea mono-input"
+              placeholder="Ej: DHL: Tu envio esta retenido en aduana, actualiza tus datos en https://dhl-envios-urgentes.top/pago"
+            ></textarea>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary" id="runUrlScanBtn">Analizar amenaza ahora</button>
+              <button type="button" class="btn btn-sm" id="samplePhishBtn">Probar con SMS falso de ejemplo</button>
+            </div>
+          </form>
+
+          <div id="urlScanOutput" class="scan-result hidden"></div>
+        </article>
+
+        <!-- Tool 2: k-Anonymity Breach Checker + Generator -->
+        <div class="grid-2">
+          <article class="surface">
+            <span class="tag tag-caution" style="margin-bottom:8px;">Criptografía k-Anonymity (NIST)</span>
+            <h3>2. Verificador Anónimo de Claves Filtradas</h3>
+            <p style="margin-bottom:12px;">
+              Tu contraseña <strong>jamás sale de tu iPhone</strong>: WebCrypto calcula el hash SHA-1 localmente y solo envía los primeros 5 caracteres para verificar si figura en más de 900 millones de claves filtradas.
+            </p>
+            <form id="pwdCheckForm">
+              <label class="field-label" for="pwdCheckInput">Contraseña a evaluar:</label>
+              <input
+                id="pwdCheckInput"
+                type="password"
+                autocomplete="off"
+                class="input mono-input"
+                placeholder="Escribe una clave para auditar su exposición..."
+              />
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary" id="runPwdCheckBtn">Verificar en brechas</button>
+              </div>
+            </form>
+            <div id="pwdCheckOutput" class="scan-result hidden"></div>
+          </article>
+
+          <article class="surface">
+            <span class="tag tag-safe" style="margin-bottom:8px;">WebCrypto CSPRNG Local</span>
+            <h3>3. Generador de Claves Inquebrantables</h3>
+            <p style="margin-bottom:12px;">
+              Genera contraseñas de alta entropía con el generador criptográfico de hardware de tu iPhone para reemplazar cualquier clave débil o repetida.
+            </p>
+            <label class="field-label" for="generatedPwdField">Nueva clave generada:</label>
+            <input
+              id="generatedPwdField"
+              type="text"
+              readonly
+              class="input mono-input"
+              value="Pulsa un botón abajo para generar"
+            />
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="genApplePwdBtn">Formato Llave iOS</button>
+              <button type="button" class="btn" id="genPassphraseBtn">Frase de 4 palabras</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Tool 3: Live Network, WebRTC & Malware Blocking Test -->
+        <article class="surface">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <span class="tag tag-brand" style="margin-bottom:8px;">Telemetría Instantánea</span>
+              <h3>4. Diagnóstico de Red, Fugas WebRTC y Prueba de Escudo DNS</h3>
+            </div>
+            <button type="button" class="btn btn-sm" id="refreshDiagBtn">Repetir diagnóstico</button>
+          </div>
+          <p>
+            Comprueba el cifrado de tu conexión actual y verifica que el navegador no filtre tu IP interna de casa.
+          </p>
+          <div id="diagOutput" class="kv-list"></div>
+
+          <div class="redflag-box" style="margin-top:14px;">
+            <strong style="color:var(--brand);">Prueba de fuego para tu Escudo DNS Anti-Malware:</strong>
+            Una vez instalado el perfil <code>.mobileconfig</code> en <code>Ajustes &gt; Perfil descargado</code>, toca este dominio inofensivo oficial de prueba de Cloudflare:
+            <a href="https://malware.testcategory.com/" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono);font-weight:700;color:var(--brand);">malware.testcategory.com</a>.
+            <br />
+            • Si Safari dice <strong>"No se puede abrir la página / No se encontró el servidor"</strong>: ¡ÉXITO! Tu Escudo DNS está bloqueando malware activamente.<br />
+            • Si carga una página blanca de prueba: aún no has activado el perfil en <code>Ajustes &gt; General &gt; Gestión de dispositivos y VPN &gt; DNS</code>.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 4: PROTOCOLOS SOS DE EMERGENCIA
+         ================================================================ -->
+    <section id="view-sos" class="hidden">
+      <div class="section-head" style="margin-top:4px;">
+        <h2>Protocolos SOS de Contención ante Hackers</h2>
+      </div>
+      <p class="section-sub">
+        Guías de respuesta inmediata ordenadas forensemente según el síntoma exacto. Funcionan incluso si pones tu iPhone en Modo Avión.
+      </p>
+
+      <div id="playbooksContainer" class="stack"></div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Apple HIG Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <button type="button" class="nav-item active" id="mobNavHome" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3.5v5.5c0 4.8-3 8.4-7 9.8-4-1.4-7-5-7-9.8V6.5L12 3z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.2l2 2 4-4.2" />
+      </svg>
+      <span>Blindaje</span>
+    </button>
+    <button type="button" class="nav-item" id="mobNavAudit" data-nav="audit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+        <rect x="4" y="4" width="16" height="16" rx="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5" />
+      </svg>
+      <span>Revisión</span>
+    </button>
+    <button type="button" class="nav-item" id="mobNavLab" data-nav="lab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke-linecap="round" stroke-linejoin="round" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.8-3.8" />
+      </svg>
+      <span>Escáner</span>
+    </button>
+    <button type="button" class="nav-item" id="mobNavSos" data-nav="sos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" />
+      </svg>
+      <span>SOS</span>
+    </button>
+  </nav>
+
+  <!-- Modal 1: Add to iPhone Home Screen Instructions -->
+  <div id="pwaModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle">
+    <div class="modal-sheet">
+      <h3 id="pwaModalTitle" style="font-size:1.15rem;margin:0 0 8px;">Cómo dejar Escudo iPhone como App en la Pantalla de Inicio</h3>
+      <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:14px;">
+        Tanto tú como tu esposa pueden dejarla instalada con su propio ícono y funcionando sin internet:
+      </p>
+      <ol class="scan-list" style="color:var(--ink-primary);font-size:0.9rem;">
+        <li style="margin-bottom:10px;">Confirma que abriste este enlace en <strong>Safari</strong> en el iPhone.</li>
+        <li style="margin-bottom:10px;">Toca el botón <strong>Compartir (el cuadro con flecha hacia arriba ↑)</strong> en la barra inferior de Safari.</li>
+        <li style="margin-bottom:10px;">Desliza hacia abajo y toca <strong>"Añadir a pantalla de inicio"</strong>.</li>
+        <li>Toca <strong>Añadir</strong> arriba a la derecha. ¡Verás el escudo azul con verde junto a tus demás apps!</li>
+      </ol>
+      <div class="btn-row" style="justify-content:flex-end;margin-top:18px;">
+        <button type="button" class="btn btn-primary" data-close-modal="pwaModal">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Transparent XML Inspector -->
+  <div id="xmlModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="xmlModalTitle">
+    <div class="modal-sheet">
+      <h3 id="xmlModalTitle" style="font-size:1.1rem;margin:0 0 6px;">Código XML Auditable del Perfil (.mobileconfig)</h3>
+      <p style="font-size:0.84rem;color:var(--ink-secondary);margin-bottom:10px;">
+        100% transparente: puedes comprobar que el perfil únicamente configura el servidor oficial DNS-over-HTTPS (<code>com.apple.dnsSettings.managed</code>) y permite desinstalarse libremente cuando quieras.
+      </p>
+      <pre id="xmlCodeBlock" class="code-preview"></pre>
+      <div class="btn-row" style="justify-content:flex-end;margin-top:14px;">
+        <button type="button" class="btn btn-primary" data-close-modal="xmlModal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="appToast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/scanner.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

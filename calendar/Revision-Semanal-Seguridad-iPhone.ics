@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Seguridad Familiar iOS//Revision Semanal iPhone//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:revision-semanal-seguridad-iphone-v1@seguridadfamiliar.local
+DTSTAMP:20261202T133000Z
+DTSTART:20261206T100000
+DTEND:20261206T101500
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:🛡️ Revisión Semanal de Seguridad iPhone (5 min)
+DESCRIPTION:RUTINA SEMANAL ANTI-MALWARE Y ANTI-ROBO DE IDENTIDAD (iOS)\n\n1. PERFILES Y VPN OCULTAS:\nAjustes > General > Gestión de dispositivos y VPN (verifica que solo esté tu DNS seguro y ningún perfil MDM desconocido).\n\n2. COMPROBACIÓN DE SEGURIDAD APPLE:\nAjustes > Privacidad y seguridad > Comprobación de seguridad > Gestionar acceso y contenido compartido.\n\n3. DISPOSITIVOS EN TU APPLE ID:\nAjustes > [Tu Nombre] (abajo del todo: elimina cualquier equipo que no reconozcas).\n\n4. WHATSAPP / TELEGRAM VINCULADOS:\nWhatsApp > Ajustes > Dispositivos vinculados (cierra sesiones desconocidas).\n\n5. CONTRASEÑAS FILTRADAS (DARK WEB):\nApp Contraseñas > Seguridad (cambia cualquier clave marcada en filtraciones).\n\n6. ACTUALIZAR iOS + REINICIO ANTI-SPYWARE:\nAjustes > General > Actualización de software. Después APAGA y ENCIENDE el iPhone (limpia memoria RAM contra implantes temporales).\n\n7. EXTENSIONES SAFARI Y CALENDARIOS SPAM:\nAjustes > Apps > Safari > Extensiones y Calendarios suscritos.\n\n8. BATERÍA E INFORME DE PRIVACIDAD:\nAjustes > Batería y Ajustes > Privacidad y seguridad > Informe de privacidad de las apps.
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:En 15 min: Revisión Semanal de Seguridad de tu iPhone 🛡️
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Hora de tu Revisión Semanal de Seguridad en iPhone (5 min) 🛡️
+END:VALARM
+END:VEVENT
+END:VCALENDAR
